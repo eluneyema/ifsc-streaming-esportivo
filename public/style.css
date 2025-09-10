@@ -1,0 +1,283 @@
+/* --- ESTILOS GERAIS --- */
+/* Estilos aplicados a ambas as páginas */
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    margin: 0; 
+    background-color: #1c1c1c; /* Um cinza escuro um pouco mais suave */
+    color: #f1f1f1; 
+}
+
+/* --- ESTILOS DA PÁGINA PRINCIPAL (index.html) --- */
+.main-container {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.main-container h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.main-container p {
+    font-size: 1.2em;
+    color: #aaa;
+}
+
+.sports-grid {
+    display: grid;
+    /* Cria colunas responsivas: elas terão no mínimo 280px e se ajustarão para preencher o espaço */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sport-card {
+    text-decoration: none;
+    color: #fff;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #444;
+}
+
+.sport-card:hover {
+    transform: translateY(-10px); /* Efeito de elevação ao passar o mouse */
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+}
+
+.sport-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+    display: block;
+    filter: grayscale(30%); /* Efeito sutil na imagem */
+    transition: filter 0.3s ease;
+}
+
+.sport-card:hover img {
+    filter: grayscale(0%);
+}
+
+.card-title {
+    font-size: 1.6em;
+    font-weight: bold;
+    padding: 25px 20px;
+}
+
+/* --- ESTILOS DA PÁGINA DO PLAYER (player.html) --- */
+.player-container { 
+    display: flex; 
+    height: 100vh; 
+    background-color: #000;
+}
+
+.sidebar { 
+    width: 350px; 
+    background-color: #181818; 
+    padding: 20px; 
+    overflow-y: auto; 
+    flex-shrink: 0; 
+    border-right: 1px solid #333;
+}
+
+.sidebar h2 { 
+    margin-top: 0; 
+    font-size: 1.8em;
+    border-bottom: 2px solid #444; 
+    padding-bottom: 15px; 
+}
+
+#playlist { 
+    list-style: none; 
+    padding: 0; 
+    margin-top: 20px; 
+}
+
+#playlist li { 
+    padding: 18px 15px; 
+    border-radius: 8px; 
+    margin-bottom: 12px; 
+    cursor: pointer; 
+    transition: background-color 0.2s ease, border-left 0.2s ease; 
+    border-left: 5px solid transparent;
+    background-color: #2a2a2a;
+}
+
+#playlist li:hover { 
+    background-color: #383838; 
+}
+
+#playlist li.active { 
+    background-color: #005cbf; 
+    font-weight: bold; 
+    border-left: 5px solid #007bff;
+}
+
+.video-area { 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+}
+
+#main-video { 
+    width: 100%; 
+    max-width: 1100px; /* Um pouco maior para aproveitar o espaço */
+    height: auto; 
+    border-radius: 8px; 
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+#video-title { 
+    margin-top: 20px; 
+    font-size: 1.6em; 
+    text-align: center; 
+    max-width: 90%;
+}
+
+/* --- Card Especial para Comemorações --- */
+.celebration-card {
+    /* A mágica acontece aqui: faz o card ocupar 2 colunas da grade */
+    grid-column: span 2;
+
+    /* Estilos opcionais para dar mais destaque */
+    background-color: #3a2e00; /* Um tom dourado escuro */
+    border-color: #ffc107;
+}
+
+/* Ajuste para telas menores: quando houver apenas uma coluna, ele ocupará o espaço normal */
+@media (max-width: 630px) {
+    .celebration-card {
+        grid-column: span 1;
+    }
+}
+
+/* sessao para estilo da funcao de upload*/
+
+.upload-section {
+    background-color: #f9f9f9;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+.upload-section h2 {
+    margin-top: 0;
+}
+.upload-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+.upload-section input[type="text"],
+.upload-section input[type="file"] {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.upload-section button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.upload-section button:hover {
+    background-color: #0056b3;
+}
+#upload-status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+/* ================================================= */
+/* ESTILOS PARA O CABEÇALHO DA PÁGINA HOME           */
+/* ================================================= */
+
+.home-header {
+    display: flex;
+    justify-content: space-between; /* Alinha itens nas extremidades */
+    align-items: center;
+    padding: 20px 40px; /* Espaçamento interno */
+    background-color: #181818;
+    border-bottom: 1px solid #444;
+    margin-bottom: 30px; /* Espaço abaixo do cabeçalho */
+}
+
+#user-greeting {
+    margin: 0;
+    font-size: 1.5em;
+    color: #f1f1f1;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px; /* Cria um espaço entre os botões */
+}
+
+/* Estilo BASE para os botões de ação no cabeçalho */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    display: inline-flex; /* Para alinhar o ícone e o texto */
+    align-items: center;
+    gap: 8px; /* Espaço entre o ícone e o texto */
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Efeito de elevação */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Estilo ESPECÍFICO para o botão de Upload */
+.btn-upload {
+    background-color: #28a745; /* Verde, para uma ação positiva de "adicionar" */
+}
+
+.btn-upload:hover {
+    background-color: #218838; /* Verde mais escuro */
+}
+
+/* Estilo ESPECÍFICO para o botão de Logout */
+.btn-logout {
+    background-color: #dc3545; /* Vermelho, para uma ação de "saída" */
+}
+
+.btn-logout:hover {
+    background-color: #c82333; /* Vermelho mais escuro */
+}
+/* Estilo para o botão de Análise */
+.btn-analise {
+    background-color: #ffc107; /* Amarelo */
+    color: #111;
+}
+.btn-analise:hover {
+    background-color: #e0a800;
+}
+
+/* Estilo para o botão de Admin */
+.btn-admin {
+    background-color: #6c757d; /* Cinza */
+}
+.btn-admin:hover {
+    background-color: #5a6268;
+}

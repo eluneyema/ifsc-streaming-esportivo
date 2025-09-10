@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Vídeo - Portal Esportivo IFSC</title>
+    <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+    <div class="upload-container">
+        <h2>Enviar Novo Vídeo</h2>
+        <form id="upload-form">
+            <div id="drop-zone">
+                <p>Arraste seu vídeo para cá ou</p>
+                <label for="video-file" class="browse-btn">Procure no seu computador</label>
+                <input type="file" id="video-file" accept="video/*" hidden>
+            </div>
+            <p id="file-name" class="file-name-display"></p> <div class="input-group">
+                <label for="video-title">Título do Vídeo</label>
+                <input type="text" id="video-title" required>
+            </div>
+
+            <div class="input-group">
+                <label for="video-sport">Selecione o Esporte</label>
+                <select id="video-sport" required>
+                    <option value="">-- Escolha um esporte --</option>
+                    <option value="futebol">Futebol</option>
+                    <option value="volei">Vôlei</option>
+                    <option value="basquete">Basquete</option>
+                    <option value="handball">Handball</option>
+                    <option value="pingpong">Ping-Pong</option>
+                </select>
+            </div>
+            <div class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <p id="upload-status"></p>
+            </div>
+            <button type="submit" id="submit-btn" class="auth-button">Enviar</button>
+        </form>
+        <div class="footer-link">
+            <a href="/home.html">Voltar para a página principal</a>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="upload.js"></script>
+</body>
+</html>

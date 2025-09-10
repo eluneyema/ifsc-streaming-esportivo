@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portal Esportivo IFSC</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <img src="imagens/logo_ifsc.png" alt="Logo IFSC" class="logo">
+            <h2>Acessar o Portal</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email">E-mail Institucional</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="auth-button">Entrar</button>
+            </form>
+            <div class="footer-link">
+                <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+
+      // Inicializa o Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+    <script src="login.js"></script>
+</body>
+</html>

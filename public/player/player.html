@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Player de Vídeo</title>
+        <link rel="stylesheet" href="player.css">
+    </head>
+    <body>
+    <div class="player-container">
+        <div class="main-video-column">
+            <div class="video-player-wrapper">
+                <video id="main-video" src="" controls autoplay></video>
+            </div>
+
+            <div class="video-details">
+                <h1 id="video-title">Carregando título...</h1>
+                <div class="video-metadata">
+                    <span id="video-sport">Esporte</span> | 
+                    <span id="video-date">Data de Envio</span> | 
+                    <span id="video-uploader">Enviado por</span>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <h2>Comentários e Análises</h2>
+                <form id="comment-form">
+                    <textarea id="comment-input" placeholder="Deixe seu comentário..." required></textarea>
+                    <button type="submit">Enviar Comentário</button>
+                </form>
+                <div id="comments-list">
+                    </div>
+            </div>
+        </div>
+
+        <div class="playlist-column">
+            <h2>Próximos Vídeos</h2>
+            <div id="video-playlist" class="video-playlist">
+                </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* ================================================= */
+/* REFORMULAÇÃO COMPLETA - UPLOAD.CSS                */
+/* ================================================= */
+
+/* --- Estilos Gerais da Página --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Fundo escuro principal */
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.upload-container {
+    background-color: #1e1e1e; /* Fundo do card, um pouco mais claro */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid #333;
+}
+
+.upload-container h2 {
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #ffffff;
+    font-size: 1.8em;
+}
+
+/* --- Área de Drag-and-Drop --- */
+#drop-zone {
+    border: 2px dashed #444;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #2a2a2a;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 15px;
+    /* Ícone de nuvem via SVG embutido no CSS */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'%3E%3C/path%3E%3Cpolyline points='17 8 12 3 7 8'%3E%3C/polyline%3E%3Cline x1='12' y1='3' x2='12' y2='15'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center 25px;
+    padding-top: 100px;
+}
+
+#drop-zone p {
+    margin: 0 0 10px 0;
+    color: #aaa;
+}
+
+.browse-btn {
+    color: #0d6efd; /* Azul vibrante */
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+.browse-btn:hover {
+    text-decoration: underline;
+}
+
+/* Efeito visual ao arrastar um arquivo sobre a área */
+#drop-zone.drag-over {
+    background-color: #333;
+    border-color: #0d6efd;
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.5);
+}
+
+/* --- Estilo dos Campos do Formulário --- */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: bold;
+}
+
+.input-group input[type="text"],
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444;
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.input-group input[type="text"]:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+}
+
+/* --- Feedback de Arquivo e Progresso --- */
+.file-name-display {
+    text-align: center;
+    font-weight: bold;
+    color: #198754; /* Verde para sucesso */
+    margin-top: -5px;
+    margin-bottom: 20px;
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+}
+
+#upload-status {
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+    color: #e0e0e0;
+}
+
+/* --- Botão de Envio e Link de Voltar --- */
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.auth-button:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+.auth-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+.footer-link {
+    margin-top: 25px;
+}
+.footer-link a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+.footer-link a:hover {
+    text-decoration: underline;
+}

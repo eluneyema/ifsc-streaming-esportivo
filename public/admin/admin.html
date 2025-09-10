@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração - Portal IFSC</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Painel de Administração</h1>
+            <a href="/home.html" class="back-link">← Voltar ao Portal</a>
+        </header>
+
+        <main class="admin-content">
+            <h2>Gerenciamento de Usuários</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Cargo Atual</th>
+                            <th>Mudar Cargo</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body">
+                        <tr>
+                            <td colspan="5">Carregando usuários...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    
+    <script src="admin.js"></script>
+</body>
+</html>

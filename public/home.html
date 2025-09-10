@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Esportes - Escolha uma Categoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="home-header">
+        <h2 id="user-greeting">Carregando...</h2>
+        <div class="header-actions">
+            <a href="tecnico/analise.html" id="analise-btn" class="btn btn-analise" style="display: none;">📊 Análise de Jogos</a>
+            <a href="admin/admin.html" id="admin-btn" class="btn btn-admin" style="display: none;">⚙️ Painel Admin</a>
+            <!-- ESTE É O NOVO LINK/BOTÃO PARA A PÁGINA DE UPLOAD -->
+            <a href="upload/upload.html" class="btn btn-upload">➕ Enviar Vídeo</a>
+
+            <!-- Botão de Sair (com a nova classe para consistência) -->
+            <button id="logout-button" class="btn btn-logout">Sair</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <h1>INFO24 Apresenta O Streaming No Jifsc</h1>
+        <p>Selecione uma categoria para começar a assistir.</p>
+
+        <div class="sports-grid">
+
+            <a href="player/player.html?esporte=futebol" class="sport-card">
+                <img src="imagens/fut_ball.jpg" alt="Futebol">
+                <div class="card-title">Futebol</div>
+            </a>
+
+            <a href="player/player.html?esporte=pingpong" class="sport-card">
+                <img src="imagens/ping_pong.jpg" alt="Ping-Pong">
+                <div class="card-title">Ping-Pong</div>
+            </a>
+
+            <a href="player/player.html?esporte=basquete" class="sport-card">
+                <img src="imagens/baska_ball.jpg" alt="Basquete">
+                <div class="card-title">Basquete</div>
+            </a>
+
+            <a href="player/player.html?esporte=handball" class="sport-card">
+                <img src="imagens/hand_ball.jpg" alt="Handebol">
+                <div class="card-title">Handebol</div>
+            </a>
+
+            <a href="comemoracoes/comemoracoes.html" class="sport-card celebration-card">
+                <img src="imagens/comemorar.jpg" alt="Comemorações">
+                <div class="card-title">🏆 Comemorações</div>
+            </a>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+
+      // Inicializa o Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+    </script>
+    <script src="login.js"></script>
+    <script src="data.js"></script> 
+    <script src="home.js"></script>
+    <script src="comemoracoes/comemoracoes.js"></script>
+</body>
+</html>

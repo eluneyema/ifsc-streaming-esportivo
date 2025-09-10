@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Jogos - Portal IFSC</title>
+    <link rel="stylesheet" href="analise.css">
+</head>
+<body>
+    <div class="analysis-container">
+        <header class="analysis-header">
+            <h1>Análise de Jogos</h1>
+            <a href="/home.html" class="back-link">← Voltar ao Portal</a>
+        </header>
+
+        <main class="analysis-content">
+            <div class="filter-controls">
+                <div class="control-group">
+                    <label for="sport-filter">Filtrar por Esporte:</label>
+                    <select id="sport-filter">
+                        <option value="todos">Todos os Esportes</option>
+                        <option value="futebol">Futebol</option>
+                        <option value="volei">Vôlei</option>
+                        <option value="basquete">Basquete</option>
+                        <option value="handball">Handball</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="sort-order">Ordenar por Data:</label>
+                    <select id="sort-order">
+                        <option value="desc">Mais Recentes Primeiro</option>
+                        <option value="asc">Mais Antigos Primeiro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título do Vídeo</th>
+                            <th>Esporte</th>
+                            <th>Enviado Por</th>
+                            <th>Data de Envio</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="video-table-body">
+                        <tr>
+                            <td colspan="5">Carregando vídeos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCtuNx6BfVJlEuuwzOHc8VQL2nWKZHysds",
+            authDomain: "ifsc-sportv.firebaseapp.com",
+            projectId: "ifsc-sportv",
+            storageBucket: "ifsc-sportv.firebasestorage.app",
+            messagingSenderId: "929134896709",
+            appId: "1:929134896709:web:7a2e3bbb2b66fb6e0c252c"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    
+    <script src="analise.js"></script>
+</body>
+</html>
